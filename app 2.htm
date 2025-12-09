@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redirection...</title>
+</head>
+
+<body style="font-family: sans-serif; text-align: center; margin-top: 40px;">
+  <h2>Redirection en cours…</h2>
+  <p>Merci de patienter</p>
+  <p style="margin-top:20px;">
+    Si rien ne se passe, choisissez votre plateforme :
+    <br><br>
+    <a href="https://play.google.com/store/apps/details?id=fr.viatransit.mouveoepernay">Android</a> |
+    <a href="https://apps.apple.com/ci/app/mouv%C3%A9o-%C3%A9pernay/id6753019256">iOS</a>
+  </p>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var ua = navigator.userAgent || navigator.vendor || window.opera;
+
+  console.log("UA détecté :", ua); // DEBUG
+
+  // Android
+  if (/android/i.test(ua)) {
+    window.location.replace("https://play.google.com/store/apps/details?id=fr.viatransit.mouveoepernay");
+    return;
+  }
+
+  // iOS
+  if (/iPhone|iPad|iPod/i.test(ua)) {
+    window.location.replace("https://apps.apple.com/ci/app/mouv%C3%A9o-%C3%A9pernay/id6753019256");
+    return;
+  }
+
+  // Desktop ou inconnu
+  window.location.replace("https://www.mouveobus.fr/mouveo-vous/lapplication-m-ticket-mouveo-pour-vos-deplacements");
+});
+</script>
+
+</body>
+</html>
